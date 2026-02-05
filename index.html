@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Rút link Shopee</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f6fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #ee4d2d;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    #result {
+      margin-top: 15px;
+      word-break: break-all;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Rút link Shopee</h2>
+    <input id="link" placeholder="Dán link Shopee vào đây">
+    <button onclick="rutLink()">Rút link</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function rutLink() {
+      let link = document.getElementById("link").value;
+      if (!link) {
+        alert("Nhập link trước");
+        return;
+      }
+      let rut = "https://example.com/go?url=" + encodeURIComponent(link);
+      document.getElementById("result").innerHTML =
+        '<a href="' + rut + '" target="_blank">' + rut + '</a>';
+    }
+  </script>
+</body>
+</html>
